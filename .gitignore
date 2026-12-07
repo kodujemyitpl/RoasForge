@@ -12,6 +12,8 @@ coverage/
 apps/dashboard/dist/
 data/*.sqlite
 data/demo/*.sqlite
+data/demo-report.json
+*.sqlite
 .pnpm-store/
 tmp/
 .idea/
