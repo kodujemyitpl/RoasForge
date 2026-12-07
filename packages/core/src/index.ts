@@ -1,6 +1,7 @@
 export * from "./schema/common.js";
 export * from "./schema/adapter.js";
 export * from "./schema/store.js";
+export * from "./schema/maturity.js";
 export * from "./profit/math.js";
 export * from "./profit/engine.js";
 export * from "./guardrails/types.js";
@@ -9,3 +10,7 @@ export * from "./guardrails/load.js";
 export * from "./audit/findings.js";
 export * from "./storage/db.js";
 export * from "./demo/synthetic.js";
+export * from "./errors/types.js";
+export * from "./http/client.js";
+export * from "./logging/logger.js";
+export * from "./tokens/vault.js";

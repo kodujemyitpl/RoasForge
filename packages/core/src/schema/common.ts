@@ -45,7 +45,8 @@ export const AdapterCapability = z.enum([
   "read",
   "write",
   "csv_import",
-  "stub",
+  "oauth",
+  "import_only",
 ]);
 export type AdapterCapability = z.infer<typeof AdapterCapability>;
 
@@ -178,6 +179,7 @@ export const ApplyResult = z.object({
   message: z.string(),
   rollbackToken: z.string().optional(),
   appliedAt: z.string().datetime().optional(),
+  idempotencyKey: z.string().optional(),
 });
 export type ApplyResult = z.infer<typeof ApplyResult>;
 

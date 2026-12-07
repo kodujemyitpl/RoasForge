@@ -12,8 +12,12 @@ import {
   type ProposedChange,
   type InsightRow,
   type Order,
+  isRoasForgeError,
 } from "@roasforge/core";
 import { listAdapters, createAdapter, parseInsightsCsv } from "@roasforge/adapters";
+import { runDoctor } from "./commands/doctor.js";
+import { runConnect } from "./commands/connect.js";
+import { formatRoasForgeError } from "./format-error.js";
 import { STORE_META } from "@roasforge/stores";
 import type { PlatformId } from "@roasforge/core";
 import { readFileSync } from "node:fs";
@@ -122,7 +126,7 @@ export async function runCli(argv: string[]) {
     .description(
       "Optimize Google Ads, Meta Ads, TikTok Ads & 30+ channels for store profit (POAS), not vanity ROAS.",
     )
-    .version("0.1.0");
+    .version("0.2.0");
 
   program
     .command("demo")
@@ -175,6 +179,33 @@ export async function runCli(argv: string[]) {
       }
       db.close();
     });
+
+  program
+    .command("doctor")
+    .description("Validate configured ad platforms and store connections (no secrets printed)")
+    .option("--platform <id>", "Check one platform or store id")
+    .option("--json", "Emit JSON")
+    .action(async (opts: { platform?: string; json?: boolean }) => {
+      const code = await runDoctor(opts);
+      if (code !== 0) process.exitCode = code;
+    });
+
+  program
+    .command("connect")
+    .description("Guided setup for an ad platform (env hints + optional vault token save)")
+    .argument("<platform>", "Platform id or alias (e.g. google_ads, meta, tiktok)")
+    .option("--token <token>", "Access token to save (skips prompt)")
+    .option("--account-id <id>", "Default ad account id for vault metadata")
+    .option("--no-save", "Show setup steps only; do not prompt or save token")
+    .action(
+      async (
+        platform: string,
+        opts: { token?: string; accountId?: string; save?: boolean },
+      ) => {
+        const code = await runConnect(platform, opts);
+        if (code !== 0) process.exitCode = code;
+      },
+    );
 
   program
     .command("platforms")
@@ -332,10 +363,21 @@ export async function runCli(argv: string[]) {
         };
         const change = payload.change;
         const adapter = createAdapter(change.platform);
-        const result = await adapter.applyChange(change, {
-          dryRun,
-          approved: true,
-        });
+        let result;
+        try {
+          result = await adapter.applyChange(change, {
+            dryRun,
+            approved: true,
+            idempotencyKey: change.id,
+          });
+        } catch (err) {
+          if (isRoasForgeError(err)) {
+            console.error(`FAIL ${formatRoasForgeError(err)}`);
+            process.exitCode = 1;
+            continue;
+          }
+          throw err;
+        }
         db.appendAudit({
           id: randomUUID(),
           ts: new Date().toISOString(),
@@ -413,7 +455,18 @@ export async function runCli(argv: string[]) {
         return;
       }
       const adapter = createAdapter(String(row.platform));
-      const result = await adapter.rollback(token);
+      let result;
+      try {
+        result = await adapter.rollback(token);
+      } catch (err) {
+        if (isRoasForgeError(err)) {
+          console.error(formatRoasForgeError(err));
+          process.exitCode = 1;
+          db.close();
+          return;
+        }
+        throw err;
+      }
       db.markRollbackUsed(token);
       db.appendAudit({
         id: randomUUID(),

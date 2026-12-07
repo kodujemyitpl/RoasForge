@@ -1,0 +1,35 @@
+{
+  "id": "IAI-77821",
+  "serialNumber": "ZAM/77821/2026",
+  "createdAt": "2026-08-14T09:12:00+02:00",
+  "status": "finished",
+  "currency": { "code": "PLN" },
+  "totals": {
+    "productsGross": 459.0,
+    "deliveryGross": 15.99,
+    "deliveryNet": 13.0,
+    "orderGross": 474.99,
+    "refundGross": 0,
+    "paymentFee": 4.75,
+    "marketplaceFee": 0,
+    "tax": 88.7,
+    "discount": 20.0
+  },
+  "tracking": {
+    "utmSource": "google",
+    "utmMedium": "cpc",
+    "campaignId": "idosell-pl-brand",
+    "gclid": "CjwKCAjw_idosell"
+  },
+  "items": [
+    {
+      "productId": 4412,
+      "code": "RUN-SHOE-42",
+      "name": "Running Shoe 42",
+      "quantity": 1,
+      "priceGross": 459.0,
+      "discount": 20.0,
+      "tax": 88.7
+    }
+  ]
+}

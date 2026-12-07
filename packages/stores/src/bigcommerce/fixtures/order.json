@@ -1,0 +1,28 @@
+{
+  "id": 2198,
+  "status_id": 11,
+  "date_created": "2026-09-22T16:30:12+00:00",
+  "currency_code": "USD",
+  "subtotal_inc_tax": "89.97",
+  "shipping_cost_inc_tax": "12.50",
+  "shipping_cost_ex_tax": "11.00",
+  "total_inc_tax": "108.72",
+  "total_tax": "6.25",
+  "discount_amount": "0.00",
+  "refunded_amount": "29.99",
+  "payment_provider_fee": "3.15",
+  "marketplace_fees": "0",
+  "staff_notes": "utm_source=meta utm_medium=paid_social utm_campaign=bc_retarget_q3",
+  "line_items": [
+    {
+      "id": 501,
+      "product_id": 882,
+      "sku": "BC-TSHIRT-L",
+      "name": "Logo Tee Large",
+      "quantity": 3,
+      "price_inc_tax": "29.99",
+      "total_tax": "6.25",
+      "discount_amount": "0"
+    }
+  ]
+}

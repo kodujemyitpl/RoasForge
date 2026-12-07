@@ -1,6 +1,6 @@
 {
   "name": "@roasforge/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "RoasForge CLI — audit, plan, apply ad changes optimized for store profit (POAS)",
   "license": "MIT",
   "type": "module",

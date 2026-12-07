@@ -41,22 +41,35 @@ export class ShoperConnector implements StoreConnector {
 
 export function normalizeShoperOrder(o: Record<string, unknown>): Order {
   const statusId = Number(o.status_id ?? 0);
+  const total = Number(o.sum ?? o.total ?? 0);
+  const refundedAmount = Number(o.refunded_amount ?? o.refund_sum ?? 0);
+  const paymentFees = Number(o.payment_fee ?? o.payment_cost ?? 0);
+  const status =
+    refundedAmount > 0 && refundedAmount >= total
+      ? "refunded"
+      : refundedAmount > 0
+        ? "partially_refunded"
+        : statusId >= 4
+          ? "fulfilled"
+          : statusId === 0
+            ? "cancelled"
+            : "pending";
   return {
     id: String(o.order_id ?? o.id),
     storeId: "shoper",
     orderNumber: String(o.order_id ?? o.id),
     createdAt: String(o.date ?? o.created_at ?? ""),
     currency: String(o.currency_id ?? "PLN"),
-    status: statusId >= 4 ? "fulfilled" : statusId === 0 ? "cancelled" : "pending",
-    subtotal: Number(o.sum ?? o.total ?? 0),
+    status,
+    subtotal: total - Number(o.shipping_cost ?? 0),
     shipping: Number(o.shipping_cost ?? 0),
     shippingCost: Number(o.shipping_cost ?? 0),
-    paymentFees: 0,
+    paymentFees,
     marketplaceFees: 0,
     tax: 0,
     discount: Number(o.discount ?? 0),
-    refundedAmount: 0,
-    total: Number(o.sum ?? o.total ?? 0),
+    refundedAmount,
+    total,
     attributedCampaignId: o.tracking ? String(o.tracking) : undefined,
     lines: [],
   };

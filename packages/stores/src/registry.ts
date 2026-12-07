@@ -3,13 +3,11 @@ import { WooCommerceConnector } from "./woocommerce/index.js";
 import { ShopifyConnector } from "./shopify/index.js";
 import { ShoperConnector } from "./shoper/index.js";
 import { CsvStoreConnector } from "./csv/index.js";
-import {
-  AllegroOrdersConnector,
-  BigCommerceConnector,
-  IdoSellConnector,
-  MagentoConnector,
-  PrestaShopConnector,
-} from "./stubs.js";
+import { MagentoConnector } from "./magento/index.js";
+import { PrestaShopConnector } from "./prestashop/index.js";
+import { BigCommerceConnector } from "./bigcommerce/index.js";
+import { IdoSellConnector } from "./idosell/index.js";
+import { AllegroOrdersConnector } from "./allegro-orders/index.js";
 
 export interface StoreMeta {
   id: StoreId;
@@ -21,11 +19,11 @@ export const STORE_META: StoreMeta[] = [
   { id: "woocommerce", displayName: "WooCommerce", tier: "1" },
   { id: "shopify", displayName: "Shopify", tier: "1" },
   { id: "shoper", displayName: "Shoper", tier: "1" },
-  { id: "magento", displayName: "Magento", tier: "stub" },
-  { id: "prestashop", displayName: "PrestaShop", tier: "stub" },
-  { id: "bigcommerce", displayName: "BigCommerce", tier: "stub" },
-  { id: "idosell", displayName: "IdoSell", tier: "stub" },
-  { id: "allegro_orders", displayName: "Allegro Orders", tier: "stub" },
+  { id: "magento", displayName: "Magento", tier: "1" },
+  { id: "prestashop", displayName: "PrestaShop", tier: "1" },
+  { id: "bigcommerce", displayName: "BigCommerce", tier: "1" },
+  { id: "idosell", displayName: "IdoSell", tier: "1" },
+  { id: "allegro_orders", displayName: "Allegro Orders", tier: "1" },
   { id: "csv", displayName: "CSV orders / COGS", tier: "csv" },
 ];
 
@@ -41,15 +39,15 @@ export function createStore(
     case "shoper":
       return ShoperConnector.fromEnv(env);
     case "magento":
-      return new MagentoConnector();
+      return MagentoConnector.fromEnv(env);
     case "prestashop":
-      return new PrestaShopConnector();
+      return PrestaShopConnector.fromEnv(env);
     case "bigcommerce":
-      return new BigCommerceConnector();
+      return BigCommerceConnector.fromEnv(env);
     case "idosell":
-      return new IdoSellConnector();
+      return IdoSellConnector.fromEnv(env);
     case "allegro_orders":
-      return new AllegroOrdersConnector();
+      return AllegroOrdersConnector.fromEnv(env);
     case "csv":
       return new CsvStoreConnector();
     default:

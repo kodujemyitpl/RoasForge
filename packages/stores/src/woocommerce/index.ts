@@ -50,17 +50,31 @@ export function normalizeWooOrder(o: Record<string, unknown>): Order {
   const lineItems = (o.line_items as Array<Record<string, unknown>> | undefined) ?? [];
   const meta = (o.meta_data as Array<{ key: string; value: string }> | undefined) ?? [];
   const metaGet = (k: string) => meta.find((m) => m.key === k)?.value;
+  const feeLines =
+    (o.fee_lines as Array<{ total?: string; name?: string }> | undefined) ?? [];
+  const paymentFees = feeLines.reduce((s, f) => s + Math.abs(Number(f.total ?? 0)), 0);
+  const refundedAmount = Number(
+    ((o.refunds as Array<{ total: string }> | undefined) ?? []).reduce(
+      (s, r) => s + Math.abs(Number(r.total ?? 0)),
+      0,
+    ),
+  );
+  const total = Number(o.total ?? 0);
   const statusRaw = String(o.status ?? "unknown");
   const status =
-    statusRaw === "completed" || statusRaw === "processing"
-      ? "fulfilled"
-      : statusRaw === "refunded"
-        ? "refunded"
-        : statusRaw === "cancelled"
-          ? "cancelled"
-          : statusRaw === "pending"
-            ? "pending"
-            : "unknown";
+    statusRaw === "refunded"
+      ? "refunded"
+      : refundedAmount > 0 && refundedAmount < total
+        ? "partially_refunded"
+        : statusRaw === "completed" || statusRaw === "processing"
+          ? "fulfilled"
+          : statusRaw === "cancelled"
+            ? "cancelled"
+            : statusRaw === "pending" || statusRaw === "on-hold"
+              ? "pending"
+              : statusRaw === "paid"
+                ? "paid"
+                : "unknown";
   return {
     id: String(o.id),
     storeId: "woocommerce",
@@ -71,18 +85,14 @@ export function normalizeWooOrder(o: Record<string, unknown>): Order {
     subtotal: Number(o.total ?? 0) - Number(o.shipping_total ?? 0),
     shipping: Number(o.shipping_total ?? 0),
     shippingCost: Number(o.shipping_total ?? 0),
-    paymentFees: 0,
+    paymentFees,
     marketplaceFees: 0,
     tax: Number(o.total_tax ?? 0),
     discount: Number(o.discount_total ?? 0),
-    refundedAmount: Number(
-      ((o.refunds as Array<{ total: string }> | undefined) ?? []).reduce(
-        (s, r) => s + Math.abs(Number(r.total ?? 0)),
-        0,
-      ),
-    ),
-    total: Number(o.total ?? 0),
+    refundedAmount,
+    total,
     utmSource: metaGet("utm_source"),
+    utmMedium: metaGet("utm_medium"),
     utmCampaign: metaGet("utm_campaign"),
     attributedCampaignId: metaGet("utm_campaign"),
     lines: lineItems.map((l) => ({

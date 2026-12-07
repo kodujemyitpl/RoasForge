@@ -37,7 +37,11 @@ export class ShopifyConnector implements StoreConnector {
               subtotalPriceSet { shopMoney { amount } }
               totalShippingPriceSet { shopMoney { amount } }
               totalTaxSet { shopMoney { amount } }
+              totalDiscountsSet { shopMoney { amount } }
               totalRefundedSet { shopMoney { amount } }
+              transactions(first: 5) {
+                fees { amount { amount currencyCode } }
+              }
               customerJourneySummary {
                 firstVisit { utmParameters { source medium campaign } }
               }
@@ -76,6 +80,22 @@ export class ShopifyConnector implements StoreConnector {
     if (json.errors) throw new Error(`Shopify GraphQL: ${JSON.stringify(json.errors)}`);
     return (json.data?.orders?.edges ?? []).map((e) => normalizeShopifyOrder(e.node));
   }
+}
+
+function sumTransactionFees(transactions: unknown): number {
+  const edges = (
+    transactions as
+      | { edges?: Array<{ node?: { fees?: Array<{ amount?: { amount?: string } }> } }> }
+      | undefined
+  )?.edges;
+  if (!edges?.length) return 0;
+  return edges.reduce((sum, edge) => {
+    const fees = edge.node?.fees ?? [];
+    return (
+      sum +
+      fees.reduce((s, f) => s + Number(f.amount?.amount ?? 0), 0)
+    );
+  }, 0);
 }
 
 export function normalizeShopifyOrder(node: Record<string, unknown>): Order {
@@ -125,10 +145,10 @@ export function normalizeShopifyOrder(node: Record<string, unknown>): Order {
     subtotal: money(node.subtotalPriceSet),
     shipping: money(node.totalShippingPriceSet),
     shippingCost: money(node.totalShippingPriceSet),
-    paymentFees: 0,
+    paymentFees: sumTransactionFees(node.transactions),
     marketplaceFees: 0,
     tax: money(node.totalTaxSet),
-    discount: 0,
+    discount: Math.abs(money(node.totalDiscountsSet)),
     refundedAmount: money(node.totalRefundedSet),
     total: money(node.totalPriceSet),
     utmSource: utm?.source,

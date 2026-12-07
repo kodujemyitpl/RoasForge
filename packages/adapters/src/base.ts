@@ -13,13 +13,21 @@ import type {
   ProposedChange,
   AdapterTier,
   AdapterCapability,
+  MaturityStatus,
+  ApiAccessNotes,
 } from "@roasforge/core";
+import { RoasForgeError } from "@roasforge/core";
+
+/** In-memory idempotency for a process lifetime (also persisted by CLI audit log). */
+const appliedKeys = new Map<string, ApplyResult>();
 
 export abstract class BaseAdapter implements AdPlatformAdapter {
   abstract readonly id: PlatformId;
   abstract readonly displayName: string;
   abstract readonly tier: AdapterTier;
   abstract readonly capabilities: ReadonlyArray<AdapterCapability>;
+  abstract readonly maturity: MaturityStatus;
+  abstract readonly api: ApiAccessNotes;
   readonly docsUrl?: string;
 
   abstract auth(): Promise<AuthStatus>;
@@ -55,28 +63,47 @@ export abstract class BaseAdapter implements AdPlatformAdapter {
 
   async applyChange(
     change: ProposedChange,
-    opts: { dryRun: boolean; approved: boolean },
+    opts: { dryRun: boolean; approved: boolean; idempotencyKey?: string },
   ): Promise<ApplyResult> {
     if (!opts.approved) {
+      throw new RoasForgeError(
+        "APPROVAL_REQUIRED",
+        "Explicit approval required. Pass --approve after reviewing the plan.",
+        { platform: this.id },
+      );
+    }
+
+    const key = opts.idempotencyKey ?? `${change.id}:${change.action}:${change.entityId}`;
+    const prior = appliedKeys.get(key);
+    if (prior && !opts.dryRun) {
       return {
-        changeId: change.id,
-        success: false,
-        dryRun: opts.dryRun,
-        message: "Explicit approval required. Pass --approve after reviewing the plan.",
+        ...prior,
+        message: `Idempotent replay: ${prior.message}`,
       };
     }
-    if (opts.dryRun || this.tier !== "1" || !this.capabilities.includes("write")) {
+
+    if (opts.dryRun) {
       return {
         changeId: change.id,
         success: true,
         dryRun: true,
-        message:
-          this.tier === "1" && this.capabilities.includes("write")
-            ? "Dry-run OK. Re-run with --approve and ROASFORGE_DRY_RUN=false to apply."
-            : `Write not implemented for ${this.displayName} (tier ${this.tier}). Proposal recorded only.`,
+        message: this.capabilities.includes("write")
+          ? `Dry-run OK for ${this.displayName} ${change.action} on ${change.entityId}. Re-run with ROASFORGE_DRY_RUN=false to apply.`
+          : `Dry-run recorded. Live writes not available for ${this.displayName} (${this.maturity}).`,
       };
     }
-    return this.applyWrite(change);
+
+    if (!this.capabilities.includes("write")) {
+      throw new RoasForgeError(
+        "UNSUPPORTED_ACTION",
+        `Writes are not enabled for ${this.displayName} (maturity=${this.maturity}).`,
+        { platform: this.id },
+      );
+    }
+
+    const result = await this.applyWrite(change);
+    if (result.success) appliedKeys.set(key, result);
+    return result;
   }
 
   protected async applyWrite(change: ProposedChange): Promise<ApplyResult> {
@@ -98,24 +125,29 @@ export abstract class BaseAdapter implements AdPlatformAdapter {
   }
 }
 
-/** Stub adapter for Tier 3 platforms — schema + CSV import path. */
-export class StubAdapter extends BaseAdapter {
+/** Import-only adapter — no public/partner API usable for third-party automation. */
+export class ImportOnlyAdapter extends BaseAdapter {
+  readonly tier = "3" as const;
+  readonly capabilities = ["csv_import"] as const;
+  readonly maturity = "import_only" as const;
+
   constructor(
     readonly id: PlatformId,
     readonly displayName: string,
-    readonly docsUrl?: string,
+    readonly api: ApiAccessNotes,
   ) {
     super();
   }
 
-  readonly tier = "3" as const;
-  readonly capabilities = ["stub", "csv_import"] as const;
+  get docsUrl() {
+    return this.api.docsUrl;
+  }
 
   async auth(): Promise<AuthStatus> {
     return {
       authenticated: false,
       platform: this.id,
-      message: `${this.displayName} is a Tier 3 stub. Import CSV or contribute a real client — see CONTRIBUTING.md.`,
+      message: `${this.displayName} is Import-only: ${this.api.notes ?? "no usable public ads API for third-party tools"}. Use CSV import.`,
     };
   }
 
@@ -129,20 +161,5 @@ export class StubAdapter extends BaseAdapter {
 
   async fetchInsights(): Promise<InsightRow[]> {
     return [];
-  }
-}
-
-/** Read-only Tier 2 adapter base — real API shapes, writes TODO. */
-export abstract class ReadOnlyAdapter extends BaseAdapter {
-  readonly tier = "2" as const;
-  readonly capabilities = ["read"] as const;
-
-  protected async applyWrite(change: ProposedChange): Promise<ApplyResult> {
-    return {
-      changeId: change.id,
-      success: false,
-      dryRun: true,
-      message: `TODO: guarded writes for ${this.displayName} are not implemented yet.`,
-    };
   }
 }
