@@ -1,0 +1,22 @@
+{
+  "name": "@roasforge/mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for RoasForge — audit POAS, plan guarded ad changes for Claude Desktop, Cursor, and any MCP client",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "roasforge-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@roasforge/adapters": "workspace:*",
+    "@roasforge/core": "workspace:*",
+    "zod": "^3.24.1"
+  }
+}
