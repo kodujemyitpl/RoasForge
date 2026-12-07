@@ -1,6 +1,6 @@
 {
   "name": "@roasforge/stores",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Store connectors for RoasForge: WooCommerce, Shopify, Shoper, Magento, PrestaShop, BigCommerce, IdoSell, Allegro, CSV",
   "license": "MIT",
   "type": "module",

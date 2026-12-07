@@ -15,7 +15,16 @@ export class TikTokAdsAdapter extends BaseAdapter {
   readonly id = "tiktok_ads" as const;
   readonly displayName = "TikTok Ads";
   readonly tier = "1" as const;
-  readonly capabilities = ["read", "write"] as const;
+  readonly capabilities = ["read", "write", "oauth"] as const;
+  readonly maturity = "stable" as const;
+  readonly api = {
+    apiVersion: "v1.3",
+    docsUrl: "https://business-api.tiktok.com/portal/docs/api-reference/v1.3",
+    credentialsNeeded: ["TIKTOK_ACCESS_TOKEN","TIKTOK_APP_ID/SECRET","TIKTOK_ADVERTISER_ID"],
+    approvalLeadTime: "TikTok developer app + advertiser grant: days",
+    verifiedAgainstDocsAndFixtures: true,
+    liveAccountVerified: false,
+  };
   readonly docsUrl = "https://business-api.tiktok.com/portal/docs/api-reference/v1.3";
 
   private client: TikTokAdsClient | null = null;

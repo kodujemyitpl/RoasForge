@@ -1,6 +1,6 @@
 # RoasForge
 
-**Open-source ad automation that optimizes Google Ads, Meta Ads, TikTok Ads & 30+ channels for store profit (POAS) — not vanity platform ROAS. Connect WooCommerce, Shopify, or Shoper; the agent proposes changes with YAML guardrails — you approve.**
+**Open-source ad automation that optimizes Google Ads, Meta Ads, TikTok Ads & 30+ channels for store profit (POAS) — not vanity platform ROAS. Connect WooCommerce, Shopify, Shoper, Magento, and more; the agent proposes changes with YAML guardrails — you approve.**
 
 [![CI](https://github.com/kodujemyitpl/RoasForge/actions/workflows/ci.yml/badge.svg)](https://github.com/kodujemyitpl/RoasForge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -35,7 +35,7 @@ RoasForge connects **ad accounts + your store**, then scores every campaign on:
 
 ```bash
 pnpm install
-pnpm demo                 # synthetic Google + Meta + TikTok + Microsoft data
+pnpm demo                 # synthetic multi-channel data
 pnpm --filter @roasforge/dashboard dev
 ```
 
@@ -49,59 +49,76 @@ docker compose up
 Then:
 
 ```bash
+pnpm exec roasforge connect google_ads   # guided credential setup
+pnpm exec roasforge doctor               # validate configured connections
 pnpm exec roasforge audit
 pnpm exec roasforge plan
-pnpm exec roasforge apply --approve   # dry-run by default; never auto-applies
+pnpm exec roasforge apply --approve      # dry-run by default; never auto-applies
 ```
+
+## Maturity legend
+
+| Status | Meaning |
+| --- | --- |
+| **Stable** | Production-shaped client; docs + fixtures verified; live account still requires your tokens |
+| **Beta** | Full client (auth, pagination, backoff, insights; writes where listed) pinned to an official API version; verified against docs/fixtures only — not a live-account soak |
+| **Import-only** | No usable public/partner API for automation; CSV/report import is the supported path |
+
+All adapters default to **dry-run**. Writes need guardrails + explicit `--approve`. **Never auto-applies.**
 
 ## Supported platforms
 
-| Platform | Status | Capabilities |
-| --- | --- | --- |
-| **Google Ads** | Tier 1 | Read + guarded write |
-| **Meta Ads** (Facebook Ads + Instagram Ads) | Tier 1 | Read + guarded write |
-| **TikTok Ads** | Tier 1 | Read + guarded write |
-| **Microsoft Advertising** (Bing Ads) | Tier 2 | Read-only insights |
-| **LinkedIn Ads** | Tier 2 | Read-only |
-| **Pinterest Ads** | Tier 2 | Read-only |
-| **Snapchat Ads** | Tier 2 | Read-only |
-| **X Ads** (Twitter Ads) | Tier 2 | Read-only |
-| **Reddit Ads** | Tier 2 | Read-only |
-| **Amazon Ads** (Sponsored Products) | Tier 2 | Read-only |
-| **Apple Search Ads** | Tier 2 | Read-only |
-| **YouTube Ads** (via Google Ads) | Tier 2 | Read-only |
-| **Quora Ads** | Tier 3 | Stub + CSV |
-| **Taboola** | Tier 3 | Stub + CSV |
-| **Outbrain** | Tier 3 | Stub + CSV |
-| **Criteo** | Tier 3 | Stub + CSV |
-| **Yandex Direct** | Tier 3 | Stub + CSV |
-| **Baidu Ads** | Tier 3 | Stub + CSV |
-| **Naver Ads** | Tier 3 | Stub + CSV |
-| **Spotify Ads** | Tier 3 | Stub + CSV |
-| **Allegro Ads** | Tier 3 | Stub + CSV |
-| **Ceneo Ads** | Tier 3 | Stub + CSV |
-| **Wirtualna Polska / WP Ads** | Tier 3 | Stub + CSV |
-| **Mercado Libre Ads** | Tier 3 | Stub + CSV |
-| **Etsy Ads** | Tier 3 | Stub + CSV |
-| **eBay Promoted Listings** | Tier 3 | Stub + CSV |
-| **Shopee Ads** / **Lazada Ads** | Tier 3 | Stub + CSV |
-| **The Trade Desk** | Tier 3 | Stub + CSV |
-| **AdRoll** | Tier 3 | Stub + CSV |
-| **Google Merchant / Shopping** | Tier 3 | Stub + CSV |
-| **Pinterest Shopping** | Tier 3 | Stub + CSV |
-| **CSV / Google Sheets** (any channel) | Built-in | Import |
+| Platform | Status | API (pinned) | Capabilities | Live verified |
+| --- | --- | --- | --- | --- |
+| **Google Ads** | Stable | v18 | Read + guarded write + OAuth | No (fixtures/docs) |
+| **Meta Ads** (Facebook + Instagram) | Stable | v21.0 | Read + guarded write + OAuth | No |
+| **TikTok Ads** | Stable | v1.3 | Read + guarded write + OAuth | No |
+| **Microsoft Advertising** (Bing) | Beta | v13 | Read + guarded write + OAuth | No |
+| **LinkedIn Ads** | Beta | 202411 | Read + guarded write + OAuth | No |
+| **Pinterest Ads** | Beta | v5 | Read + guarded write + OAuth | No |
+| **Snapchat Ads** | Beta | v1 | Read + guarded write + OAuth | No |
+| **X Ads** | Beta | 12 | Read + guarded write + OAuth | No |
+| **Reddit Ads** | Beta | v3 | Read + guarded write + OAuth | No |
+| **Amazon Ads** (SP/SB/SD) | Beta | v3 | Read + guarded write + OAuth | No |
+| **Apple Search Ads** | Beta | v5 | Read + guarded write + OAuth | No |
+| **YouTube Ads** (via Google Ads) | Beta | v18 | Read + guarded write + OAuth | No |
+| **Taboola** Backstage | Beta | v1.0 | Read + OAuth | No |
+| **Outbrain** Amplify | Beta | v0.1 | Read + OAuth | No |
+| **Criteo** Marketing API | Beta | 2024-10 | Read + OAuth | No |
+| **Yandex Direct** | Beta | v5 | Read + OAuth | No |
+| **Baidu Ads** | Beta | v2 | Read + OAuth | No |
+| **Naver Search Ad** | Beta | v2 | Read + OAuth | No |
+| **Spotify Ads** | Beta | v3 | Read + OAuth | No |
+| **Allegro Ads** | Beta | v1 | Read + OAuth | No |
+| **Mercado Libre Ads** | Beta | v2 | Read + OAuth | No |
+| **Etsy Ads** | Beta | v3 | Read + OAuth | No |
+| **eBay** Marketing API | Beta | v1 | Read + OAuth | No |
+| **The Trade Desk** | Beta | v3 | Read + OAuth | No |
+| **AdRoll** | Beta | v1 | Read + OAuth | No |
+| **Google Merchant Center** | Beta | v1 | Read + OAuth | No |
+| **Quora Ads** | Beta | v1 | Read + OAuth (partner-gated) | No |
+| **Shopee Ads** | Beta | v2 | Read + OAuth (regional partner) | No |
+| **Lazada Ads** | Beta | v1 | Read + OAuth (regional partner) | No |
+| **Pinterest Shopping** | Beta | v5 | Read + OAuth | No |
+| **Ceneo Ads** | Import-only | n/a | CSV / report export | n/a |
+| **Wirtualna Polska / WP Ads** | Import-only | n/a | CSV / report export | n/a |
+| **CSV / Google Sheets** | Stable | n/a | Import any channel | Yes (local) |
 
-Each platform has a SEO doc under [`docs/platforms/`](docs/platforms/) (e.g. [TikTok Ads optimization with RoasForge](docs/platforms/tiktok-ads.md)).
+Setup steps, credential env vars, and typical approval lead times: [`docs/platforms/`](docs/platforms/) and each adapter `README.md` under `packages/adapters/src/*/`.
 
 ## Supported stores
 
-| Store | Status |
-| --- | --- |
-| **WooCommerce** | Tier 1 — REST |
-| **Shopify** | Tier 1 — Admin GraphQL |
-| **Shoper** | Tier 1 — REST |
-| Magento / PrestaShop / BigCommerce / IdoSell / Allegro Orders | Stubs — PRs welcome |
-| **CSV** orders + COGS | Built-in fallback |
+| Store | Status | Notes | Live verified |
+| --- | --- | --- | --- |
+| **WooCommerce** | Stable | REST; orders, refunds, fees, multi-currency | No (fixtures/docs) |
+| **Shopify** | Stable | Admin GraphQL | No |
+| **Shoper** | Stable | REST | No |
+| **Magento 2** | Beta | REST; refunds/returns, shipping, fees, multi-currency | No |
+| **PrestaShop** | Beta | Webservice; refunds/shipping/fees/FX | No |
+| **BigCommerce** | Beta | REST; refunds/shipping/fees/FX | No |
+| **IdoSell** | Beta | API; refunds/shipping/fees/FX | No |
+| **Allegro Orders** | Beta | REST; refunds/returns/shipping/fees/FX | No |
+| **CSV** orders + COGS | Stable | Built-in fallback | Yes (local) |
 
 ## Architecture
 
@@ -117,6 +134,7 @@ flowchart LR
     W[WooCommerce]
     S[Shopify]
     H[Shoper]
+    X[Magento / Presta / BC / IdoSell / Allegro]
     C[CSV]
   end
   Ads --> Core[RoasForge Core]
@@ -128,7 +146,7 @@ flowchart LR
   Plan --> Approve{Human approve?}
   Approve -->|yes| Apply[Apply + Audit log]
   Approve -->|no| Stop[No write]
-  Core --> CLI[CLI]
+  Core --> CLI[CLI + doctor/connect]
   Core --> MCP[MCP Server]
   Core --> Dash[Dashboard]
 ```
@@ -139,9 +157,19 @@ flowchart LR
 2. **Guardrails** (`guardrails.yaml`): max budget %, min spend/conversions/days, blocked actions, protected campaigns, kill switch  
 3. **Dry-run by default**  
 4. **Explicit `--approve`** required to apply  
-5. **Audit log** + **rollback token**
+5. **Idempotent applies** + **audit log** + **rollback token**  
+6. **Encrypted local token vault** (AES-256-GCM)
 
 RoasForge **never auto-applies**.
+
+## Quality bar (v0.2)
+
+- Contract tests per adapter with recorded fixtures shaped like official API responses (no secrets)
+- Property tests for profit math
+- E2E: `demo → audit → plan → apply(dry-run) → rollback`
+- Core coverage ≥ 80% (statements/branches/functions/lines)
+- Strict TypeScript, structured logging, typed `RoasForgeError`
+- `roasforge doctor` / `roasforge connect <platform>`
 
 ## MCP setup (Claude Desktop / Cursor)
 
@@ -159,54 +187,42 @@ RoasForge **never auto-applies**.
 
 Tools: `roasforge_audit`, `roasforge_plan`, `roasforge_apply`, `roasforge_profit_summary`, `roasforge_platforms`.
 
-Claude Code slash commands live in [`.claude/commands/`](.claude/commands/).
-
 ## POAS vs ROAS (FAQ teaser)
 
 **Q: My Meta Ads ROAS is 3.5 — am I profitable?**  
 **A:** Only if break-even ROAS ≤ 3.5. At 25% contribution margin, break-even is **4.0** — you are losing money. RoasForge shows both.
 
-**Q: Does it replace Google Ads Scripts / official MCPs?**  
-**A:** No. It complements them with **store profit**, multi-channel coverage, and a single guarded write path.
-
 **Q: Can it write to my ad accounts?**  
-**A:** Tier 1 adapters can, but only after guardrails + dry-run + `--approve`. Kill switch available.
-
-## Comparison (no shade)
-
-| Capability | RoasForge | Typical Ads MCP | Skill packs | MMM libs |
-| --- | --- | --- | --- | --- |
-| Multi-channel breadth | 30+ | Usually 1–5 | Varies | N/A |
-| Store connectors | Woo/Shopify/Shoper | Rare | Rare | N/A |
-| POAS / break-even | Yes | Usually ROAS only | Rare | Macro |
-| Guardrails + dry-run + approval | Yes | Mixed | N/A | N/A |
-| Local demo / Docker | Yes | Rare | N/A | N/A |
-| License | MIT | Mixed | Mixed | Apache/MIT |
+**A:** Stable/Beta write-capable adapters can, but only after guardrails + dry-run + `--approve`. Kill switch available.
 
 ## Monorepo
 
 ```
-packages/core          Profit engine, audit, guardrails, SQLite
-packages/adapters      Google / Meta / TikTok / Bing / … plugins
-packages/stores        WooCommerce, Shopify, Shoper, CSV
-packages/cli           roasforge CLI
+packages/core          Profit engine, audit, guardrails, HTTP client, vault, SQLite
+packages/adapters      Google / Meta / TikTok / Bing / … plugins + fixtures
+packages/stores        WooCommerce, Shopify, Shoper, Magento, PrestaShop, …
+packages/cli           roasforge CLI (doctor, connect, demo, audit, plan, apply)
 packages/mcp-server    MCP for AI agents
 apps/dashboard         Local web UI
 ```
 
+## CI note
+
+Workflows: `.github/workflows/ci.yml`, `.github/workflows/codeql.yml`, plus Dependabot.  
+If GitHub Actions shows **0 steps** / fails before checkout, check **Settings → Billing** — an account billing lock prevents runners from starting (YAML itself is valid `ubuntu-latest`). Re-run after billing is clear.
+
 ## Roadmap
 
-- [ ] Deeper Microsoft Ads + LinkedIn write paths  
+- [ ] Live-account soak tests (owner tokens) for Stable platforms  
 - [ ] Slack / Telegram anomaly alerts  
 - [ ] Hosted demo  
 - [ ] Meridian / PyMC-Marketing export hooks  
-- [ ] Polish payment fee presets (Blik / card)  
 
 See [CHANGELOG](CHANGELOG.md).
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) — including **Add a new ad platform in 30 minutes**. Tier 3 folders are labeled for `good first issue`.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) — including **Add a new ad platform in 30 minutes**.
 
 ## Author
 

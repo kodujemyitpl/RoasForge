@@ -128,8 +128,9 @@ export abstract class BaseAdapter implements AdPlatformAdapter {
 /** Import-only adapter — no public/partner API usable for third-party automation. */
 export class ImportOnlyAdapter extends BaseAdapter {
   readonly tier = "3" as const;
-  readonly capabilities = ["csv_import"] as const;
+  readonly capabilities = ["csv_import", "import_only"] as const;
   readonly maturity = "import_only" as const;
+  readonly docsUrl: string;
 
   constructor(
     readonly id: PlatformId,
@@ -137,10 +138,7 @@ export class ImportOnlyAdapter extends BaseAdapter {
     readonly api: ApiAccessNotes,
   ) {
     super();
-  }
-
-  get docsUrl() {
-    return this.api.docsUrl;
+    this.docsUrl = api.docsUrl;
   }
 
   async auth(): Promise<AuthStatus> {

@@ -72,6 +72,16 @@ export class CsvAdsAdapter extends BaseAdapter {
   readonly displayName = "CSV / Google Sheets (any channel)";
   readonly tier = "csv" as const;
   readonly capabilities = ["read", "csv_import"] as const;
+  readonly maturity = "stable" as const;
+  readonly api = {
+    apiVersion: "n/a",
+    docsUrl: "https://github.com/kodujemyitpl/RoasForge",
+    credentialsNeeded: ["CSV file path"],
+    approvalLeadTime: "n/a",
+    verifiedAgainstDocsAndFixtures: true,
+    liveAccountVerified: false,
+    notes: "Works for any channel including Import-only platforms.",
+  };
 
   constructor(private readonly filePath?: string) {
     super();

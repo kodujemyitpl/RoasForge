@@ -1,6 +1,6 @@
 {
   "name": "@roasforge/dashboard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "RoasForge local dashboard — POAS, MER, wasted spend across Google Ads, Meta Ads, TikTok Ads and more",
   "license": "MIT",

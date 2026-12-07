@@ -1,22 +1,12 @@
 # Wirtualna Polska / WP Ads adapter
 
-**Status:** Tier 3 stub — schema + CSV import path so anyone can contribute.
+**Status:** Import-only — **no public self-serve ads API** for third-party automation.
 
-## Why this folder exists
-RoasForge aims for breadth across every ad channel so merchants searching GitHub for "Wirtualna Polska / WP Ads" find a profit-first optimizer (POAS), not just platform ROAS tools.
+Use CSV / report-export import. Do not expect OAuth against WP Ads.
 
-## How to contribute (good first issue)
-1. Copy `packages/adapters/src/_template`
-2. Implement `auth`, `listAccounts`, `fetchCampaigns`, `fetchInsights`
-3. Add a fixture + unit test for normalization
-4. Update the platform matrix in the root README
-5. Open a PR — see `CONTRIBUTING.md` ("Add a new ad platform in 30 minutes")
+## How to import
+Export reports from the WP Ads panel and feed them through the CSV adapter.
 
-## Temporary workaround
-Use the generic CSV / Google Sheets adapter:
-```bash
-roasforge import --platform wp_ads --file ./exports/wp-ads-insights.csv
-```
-
-## Labels
-`good first issue` · `adapter` · `wp-ads` · `help wanted`
+## Verification
+- **Live API:** n/a
+- **CSV import:** supported and tested via the shared CSV path

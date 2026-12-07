@@ -1,0 +1,17 @@
+{
+  "campaign": {
+    "id": "yt-1"
+  },
+  "metrics": {
+    "impressions": "900",
+    "clicks": "40",
+    "costMicros": "20000000",
+    "conversions": "2",
+    "conversionsValue": "120",
+    "ctr": "0.04",
+    "averageCpc": "500000"
+  },
+  "segments": {
+    "date": "2026-12-01"
+  }
+}

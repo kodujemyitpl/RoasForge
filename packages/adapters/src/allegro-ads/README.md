@@ -1,22 +1,30 @@
 # Allegro Ads adapter
 
-**Status:** Tier 3 stub — schema + CSV import path so anyone can contribute.
+**Status:** Beta — full Tier-1-quality client (OAuth, pagination, backoff/retry, daily insights). Read client; CSV fallback available.
 
-## Why this folder exists
-RoasForge aims for breadth across every ad channel so merchants searching GitHub for "Allegro Ads" find a profit-first optimizer (POAS), not just platform ROAS tools.
+**API version (pinned):** `v1`
 
-## How to contribute (good first issue)
-1. Copy `packages/adapters/src/_template`
-2. Implement `auth`, `listAccounts`, `fetchCampaigns`, `fetchInsights`
-3. Add a fixture + unit test for normalization
-4. Update the platform matrix in the root README
-5. Open a PR — see `CONTRIBUTING.md` ("Add a new ad platform in 30 minutes")
+## Official docs
+https://developer.allegro.pl/documentation/
 
-## Temporary workaround
-Use the generic CSV / Google Sheets adapter:
-```bash
-roasforge import --platform allegro_ads --file ./exports/allegro-ads-insights.csv
-```
+## Setup / credentials
+1. Create a developer app / partner account per official docs.
+2. Obtain credentials: `ALLEGRO_ACCESS_TOKEN`.
+3. Typical approval lead time: **REST app: same day**.
+4. Run `roasforge connect allegro_ads` then `roasforge doctor`.
 
-## Labels
-`good first issue` · `adapter` · `allegro-ads` · `help wanted`
+Env keys are listed in root `.env.example`.
+
+## Capabilities
+- OAuth/token auth
+- Pagination + rate-limit backoff
+- Daily insights
+- Typed error mapping
+- Read-focused; use plan/apply only where platform supports guarded writes upstream
+
+## Verification
+- **Docs + fixtures:** yes (`packages/adapters/src/fixtures/allegro-ads/`)
+- **Live account:** not verified in CI — owner must supply tokens after platform approval
+
+## Search keywords
+Allegro Ads, PPC, ROAS, POAS, ad automation, RoasForge

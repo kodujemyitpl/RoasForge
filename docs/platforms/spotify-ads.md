@@ -1,43 +1,24 @@
-# Spotify Ads optimization with RoasForge
+# Spotify Ads with RoasForge
 
-Spotify Ads stub adapter in RoasForge.
+Optimize **Spotify Ads** for **store profit (POAS/MER/break-even)** — not vanity platform ROAS — with RoasForge.
 
-## Why RoasForge (not another Spotify Ads ROAS script)
+| Field | Value |
+| --- | --- |
+| Maturity | **Beta** |
+| API version (pinned) | `v3` |
+| Credentials | `SPOTIFY_ADS_ACCESS_TOKEN` |
+| Typical approval lead time | Ads API: 1–2 weeks |
+| Live account verified in CI | No — fixtures/docs only |
 
-Most Spotify Ads tools optimize for **platform ROAS**. RoasForge optimizes for **store profit**:
+## Setup
 
-| Metric | Meaning |
-|---|---|
-| **ROAS** | Revenue ÷ ad spend (what Spotify Ads reports) |
-| **POAS** | Contribution margin ÷ ad spend (after COGS, shipping, fees, refunds) |
-| **MER** | Total store revenue ÷ total ad spend (blended) |
-| **Break-even ROAS** | `1 / contribution_margin_rate` |
+1. Follow the official developer docs linked from `packages/adapters/src/*/README.md`.
+2. Run `roasforge connect` for guided env/vault setup.
+3. Validate with `roasforge doctor`.
+4. `roasforge audit` → `plan` → `apply` (dry-run). Use `--approve` only on sandbox accounts.
 
-## Quickstart
-
-```bash
-pnpm install
-pnpm demo
-# or
-docker compose up
-```
-
-Configure credentials in `.env` (see `.env.example`), then:
-
-```bash
-roasforge audit
-roasforge plan
-roasforge apply --approve   # dry-run by default
-```
-
-## MCP
-
-Use the RoasForge MCP server from Claude Desktop or Cursor to ask: *"Audit my Spotify Ads account for wasted spend and below break-even campaigns."*
-
-## Contributing
-
-See `packages/adapters/src/` and [CONTRIBUTING.md](../../CONTRIBUTING.md). Good first issues welcome for fixtures and write paths.
-
+## Safety\n\nDry-run by default. Guardrails + explicit `--approve`. Never auto-applies.\n
 ## Related
 
-- [Google Ads](./google-ads.md) · [Meta Ads](./meta-ads.md) · [TikTok Ads](./tiktok-ads.md) · [Microsoft Advertising](./microsoft-ads.md)
+- Root matrix: [README.md](../../README.md)
+- Adapter folder under `packages/adapters/src/`

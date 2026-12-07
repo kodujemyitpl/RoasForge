@@ -1,6 +1,6 @@
 {
   "name": "roasforge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Open-source ad automation that optimizes for store profit (POAS), not platform ROAS. Google Ads, Meta Ads, TikTok Ads, Microsoft Ads, LinkedIn, Amazon & 30+ channels with guardrails.",
   "license": "MIT",
@@ -45,6 +45,7 @@
     "lint": "eslint \"packages/**/*.{ts,tsx}\" \"apps/**/*.{ts,tsx}\" --max-warnings=0",
     "typecheck": "pnpm --filter @roasforge/core build && pnpm --filter @roasforge/adapters build && pnpm --filter @roasforge/stores build && pnpm --filter @roasforge/cli build && pnpm --filter @roasforge/mcp-server build && pnpm -r run typecheck",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "demo": "pnpm --filter @roasforge/core build && pnpm --filter @roasforge/adapters build && pnpm --filter @roasforge/stores build && pnpm --filter @roasforge/cli build && node packages/cli/dist/bin.js demo",
     "cli": "node packages/cli/dist/bin.js",

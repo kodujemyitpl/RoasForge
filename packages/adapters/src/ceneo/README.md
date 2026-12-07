@@ -1,22 +1,23 @@
 # Ceneo Ads adapter
 
-**Status:** Tier 3 stub — schema + CSV import path so anyone can contribute.
+**Status:** Import-only — **no public third-party ads management API** is available for automation.
 
-## Why this folder exists
-RoasForge aims for breadth across every ad channel so merchants searching GitHub for "Ceneo Ads" find a profit-first optimizer (POAS), not just platform ROAS tools.
+RoasForge does **not** pretend otherwise. Use CSV / report export import.
 
-## How to contribute (good first issue)
-1. Copy `packages/adapters/src/_template`
-2. Implement `auth`, `listAccounts`, `fetchCampaigns`, `fetchInsights`
-3. Add a fixture + unit test for normalization
-4. Update the platform matrix in the root README
-5. Open a PR — see `CONTRIBUTING.md` ("Add a new ad platform in 30 minutes")
-
-## Temporary workaround
-Use the generic CSV / Google Sheets adapter:
+## How to import
+1. Export daily performance from the Ceneo advertiser panel (CSV).
+2. Map columns to the RoasForge insights schema (see `packages/adapters/src/csv`).
+3. Run:
 ```bash
-roasforge import --platform ceneo --file ./exports/ceneo-insights.csv
+roasforge connect ceneo
+# or
+pnpm exec roasforge platforms
 ```
+Then point the CSV adapter / import path at your export file.
+
+## Verification
+- **Live API:** n/a (none)
+- **CSV import:** covered by adapter contract / CSV tests
 
 ## Labels
-`good first issue` · `adapter` · `ceneo` · `help wanted`
+`import-only` · `adapter` · `ceneo`

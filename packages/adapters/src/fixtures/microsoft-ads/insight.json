@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "Date": "2026-12-01",
+  "GregorianDate": "2026-12-01",
+  "campaign_id": "microsoft_ads-camp-1",
+  "CampaignId": "microsoft_ads-camp-1",
+  "impressions": 1500,
+  "Impressions": 1500,
+  "clicks": 60,
+  "Clicks": 60,
+  "spend": 42.5,
+  "Spend": 42.5,
+  "conversions": 3,
+  "Conversions": 3,
+  "conversion_value": 180,
+  "Revenue": 180,
+  "currency": "USD"
+}

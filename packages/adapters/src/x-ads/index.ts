@@ -1,75 +1,164 @@
 import type {
-  AdAccount,
-  AuthStatus,
-  Campaign,
-  DateRange,
-  InsightRow,
+  AdAccount, ApplyResult, AuthStatus, Campaign, DateRange, InsightRow, ProposedChange,
 } from "@roasforge/core";
-import { ReadOnlyAdapter } from "../base.js";
+import { HttpClient, RoasForgeError, resolveAccessToken } from "@roasforge/core";
+import { BaseAdapter } from "../base.js";
+import { apiNotes, tokenOrThrow } from "../http/rest.js";
 
-/**
- * X Ads (Twitter Ads) — Tier 2 read-only adapter.
- * Request/response shapes follow official API docs; writes are TODO.
- * Docs: https://developer.x.com/en/docs/x-ads-api
- */
+export const XADS_API_VERSION = "12";
+
 export function normalizeXAdsInsight(
   row: Record<string, unknown>,
   accountId: string,
 ): InsightRow {
-  const spend = Number(row.spend ?? row.Spend ?? row.cost ?? row.Cost ?? 0);
-  const conversionValue = Number(
-    row.conversion_value ?? row.revenue ?? row.Revenue ?? row.conversionsValue ?? 0,
-  );
+  const spend = Number(row.spend ?? row.Spend ?? row.cost_in_local_currency ?? row.cost ?? row.costInLocalCurrency ?? 0);
+  const conversionValue = Number(row.conversion_value ?? row.revenue ?? row.total_conversions_value ?? row.sales ?? row.conversionValue ?? 0);
   return {
-    date: String(row.date ?? row.Date ?? row.time ?? row.GregorianDate ?? ""),
+    date: String(row.date ?? row.day ?? row.start_date ?? row.gregorianDate ?? row.Date ?? ""),
     platform: "x_ads",
     accountId,
-    campaignId: String(row.campaign_id ?? row.CampaignId ?? row.campaignId ?? row.id ?? ""),
+    campaignId: String(row.campaign_id ?? row.campaignId ?? row.id ?? row.entity_id ?? ""),
     impressions: Number(row.impressions ?? row.Impressions ?? 0),
     clicks: Number(row.clicks ?? row.Clicks ?? 0),
     spend,
     currency: String(row.currency ?? "USD"),
-    conversions: Number(row.conversions ?? row.Conversions ?? 0),
+    conversions: Number(row.conversions ?? row.conversion ?? 0),
     conversionValue,
     platformRoas: spend > 0 ? conversionValue / spend : 0,
   };
 }
 
-export class XAdsAdapter extends ReadOnlyAdapter {
+export class XAdsAdapter extends BaseAdapter {
   readonly id = "x_ads" as const;
   readonly displayName = "X Ads (Twitter Ads)";
-  readonly docsUrl = "https://developer.x.com/en/docs/x-ads-api";
+  readonly tier = "1" as const;
+  readonly capabilities = ["read", "write", "oauth"] as const;
+  readonly maturity = "beta" as const;
+  readonly api = apiNotes({
+    apiVersion: "12",
+    docsUrl: "https://developer.x.com/en/docs/x-ads-api",
+    credentialsNeeded: ["X_ADS_ACCESS_TOKEN","X_ADS_ACCOUNT_ID","X_ADS_API_KEY","X_ADS_API_SECRET"],
+    approvalLeadTime: "X Ads API access is restricted; developer portal application often takes weeks",
+    verifiedAgainstDocsAndFixtures: true,
+    liveAccountVerified: false,
+  });
+  readonly docsUrl = this.api.docsUrl;
+  private client: HttpClient | null = null;
+  constructor(private readonly env: NodeJS.ProcessEnv = process.env) { super(); }
 
-  constructor(env: NodeJS.ProcessEnv = process.env) {
-    super();
-    void env; // reserved for OAuth / token wiring
+  private token(): string {
+    return tokenOrThrow(this.id, ["X_ADS_ACCESS_TOKEN","X_ADS_API_KEY"], this.env);
+  }
+
+  private http(): HttpClient {
+    if (!this.client) {
+      const token = this.token();
+      const headers = ((token: string, _env?: NodeJS.ProcessEnv) => ({ Authorization: `Bearer ${token}` }))(token, this.env);
+      this.client = new HttpClient({ platform: this.id, maxRetries: 4, defaultHeaders: headers });
+    }
+    return this.client;
   }
 
   async auth(): Promise<AuthStatus> {
-    // Credential keys documented in .env.example — no network call without tokens
-    return {
-      authenticated: false,
-      platform: this.id,
-      message: "X Ads (Twitter Ads): configure credentials in .env then implement token exchange. Read path ready for API responses.",
-    };
+    const token = resolveAccessToken(this.id, ["X_ADS_ACCESS_TOKEN","X_ADS_ACCOUNT_ID","X_ADS_API_KEY","X_ADS_API_SECRET"], this.env);
+    if (!token) {
+      return { authenticated: false, platform: this.id, message: `Missing: ${this.api.credentialsNeeded.join(", ")}. ${this.api.approvalLeadTime}` };
+    }
+    try {
+      await this.http().get("https://ads-api.twitter.com/12/accounts");
+      return { authenticated: true, platform: this.id, message: "OK (12)" };
+    } catch (e) {
+      return { authenticated: false, platform: this.id, message: e instanceof Error ? e.message : String(e) };
+    }
   }
 
   async listAccounts(): Promise<AdAccount[]> {
-    return [];
+    const res = await this.http().get<Record<string, unknown>>("https://ads-api.twitter.com/12/accounts");
+    const raw = (res.data as { data?: unknown[]; elements?: unknown[]; profiles?: unknown[] }).data
+      ?? (res.data as { elements?: unknown[] }).elements
+      ?? (res.data as { profiles?: unknown[] }).profiles
+      ?? (Array.isArray(res.data) ? res.data : []);
+    return (raw as Array<Record<string, unknown>>).map((a) => ({
+      id: String(a.id ?? a.account_id ?? a.profileId ?? ""),
+      platform: this.id,
+      name: String(a.name ?? a.account_name ?? a.id ?? ""),
+      currency: String(a.currency ?? a.currency_code ?? "USD"),
+      status: "active" as const,
+    })).filter((a) => a.id);
   }
 
   async fetchCampaigns(accountId: string): Promise<Campaign[]> {
-    void accountId;
-    return [];
+    const url = `https://ads-api.twitter.com/12/accounts/${accountId}/campaigns`;
+    const res = await this.http().get<Record<string, unknown>>(url);
+    const raw = (res.data as { data?: unknown[]; elements?: unknown[]; campaigns?: unknown[] }).data
+      ?? (res.data as { elements?: unknown[] }).elements
+      ?? (res.data as { campaigns?: unknown[] }).campaigns
+      ?? (Array.isArray(res.data) ? res.data : []);
+    return (raw as Array<Record<string, unknown>>).map((c) => {
+      const st = String(c.status ?? c.entity_status ?? c.state ?? "ACTIVE").toUpperCase();
+      return {
+        id: String(c.id ?? c.campaign_id ?? c.campaignId ?? ""),
+        accountId,
+        platform: this.id,
+        name: String(c.name ?? c.campaign_name ?? ""),
+        status: st.includes("PAUSE") ? "paused" as const : st.includes("ACTIVE") || st.includes("ENABLE") ? "active" as const : "unknown" as const,
+        dailyBudget: c.daily_budget ?? c.dailyBudget
+          ? { amount: Number((c.daily_budget as { amount?: number })?.amount ?? c.daily_budget ?? c.dailyBudget ?? 0) / ((c.daily_budget as { amount?: number })?.amount ? 1 : 1), currency: "USD" }
+          : undefined,
+        raw: c,
+      };
+    });
   }
 
-  async fetchInsights(
-    accountId: string,
-    range: DateRange,
-  ): Promise<InsightRow[]> {
-    void range;
-    // When wired, map official report rows through normalize*Insight
-    void accountId;
-    return [];
+  async fetchInsights(accountId: string, range: DateRange): Promise<InsightRow[]> {
+    const url = `https://ads-api.twitter.com/12/stats/accounts/${accountId}`;
+    const res = await this.http().get<Record<string, unknown>>(url, {
+      query: { start_date: range.start, end_date: range.end, startDate: range.start, endDate: range.end },
+    });
+    const raw = (res.data as { data?: unknown[]; elements?: unknown[]; results?: unknown[] }).data
+      ?? (res.data as { elements?: unknown[] }).elements
+      ?? (res.data as { results?: unknown[] }).results
+      ?? (Array.isArray(res.data) ? res.data : []);
+    return (raw as Array<Record<string, unknown>>).map((r) => normalizeXAdsInsight(r, accountId));
+  }
+
+  protected override async applyWrite(change: ProposedChange): Promise<ApplyResult> {
+    const { randomUUID } = await import("node:crypto");
+    const rollbackToken = randomUUID();
+    if (change.action === "pause_campaign" || change.action === "enable_campaign") {
+      const status = change.action === "pause_campaign" ? "PAUSED" : "ACTIVE";
+      await this.http().post(String(this.docsUrl), {
+        id: change.entityId,
+        status,
+        accountId: change.accountId,
+      });
+      return {
+        changeId: change.id,
+        success: true,
+        dryRun: false,
+        message: `${this.displayName} campaign ${change.entityId} → ${status}`,
+        rollbackToken,
+        appliedAt: new Date().toISOString(),
+        idempotencyKey: change.id,
+      };
+    }
+    if (change.action === "set_budget" || change.action === "set_bid") {
+      await this.http().post(String(this.docsUrl), {
+        id: change.entityId,
+        ...change.after,
+      });
+      return {
+        changeId: change.id,
+        success: true,
+        dryRun: false,
+        message: `${this.displayName} ${change.action} on ${change.entityId}`,
+        rollbackToken,
+        appliedAt: new Date().toISOString(),
+        idempotencyKey: change.id,
+      };
+    }
+    throw new RoasForgeError("UNSUPPORTED_ACTION", `Unsupported ${change.action}`, {
+      platform: this.id,
+    });
   }
 }

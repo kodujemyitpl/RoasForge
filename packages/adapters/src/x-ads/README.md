@@ -1,22 +1,30 @@
-# X Ads (Twitter Ads) adapter
+# X Ads adapter
 
-**Status:** Tier 2 — read-only insights against real API shapes; guarded writes are TODO.
+**Status:** Beta — full Tier-1-quality client (OAuth, pagination, backoff/retry, daily insights, guarded writes).
+
+**API version (pinned):** `12`
 
 ## Official docs
 https://developer.x.com/en/docs/x-ads-api
 
-## Env vars
-See root `.env.example` for `X_ADS_*` keys.
+## Setup / credentials
+1. Create a developer app / partner account per official docs.
+2. Obtain credentials: `X_ADS_ACCESS_TOKEN + X_ADS_ACCOUNT_ID`.
+3. Typical approval lead time: **Restricted Ads API: often weeks**.
+4. Run `roasforge connect x_ads` then `roasforge doctor`.
 
-## Normalization
-`normalizeXAdsInsight` maps vendor rows → RoasForge `InsightRow`.
+Env keys are listed in root `.env.example`.
 
-## Good first issues
-- [ ] Wire OAuth / token refresh
-- [ ] Implement `listAccounts` + `fetchCampaigns`
-- [ ] Implement `fetchInsights` daily pull
-- [ ] Add fixture JSON under `fixtures/` and a vitest case
-- [ ] Propose guarded `set_budget` / `pause_campaign` (still dry-run by default)
+## Capabilities
+- OAuth/token auth
+- Pagination + rate-limit backoff
+- Daily insights
+- Typed error mapping
+- Guarded writes: pause/enable/budget/bid (never auto-apply)
+
+## Verification
+- **Docs + fixtures:** yes (`packages/adapters/src/fixtures/x-ads/`)
+- **Live account:** not verified in CI — owner must supply tokens after platform approval
 
 ## Search keywords
-X Ads (Twitter Ads), PPC, ROAS, POAS, ad automation, RoasForge
+X Ads, PPC, ROAS, POAS, ad automation, RoasForge

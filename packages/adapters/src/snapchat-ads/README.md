@@ -1,22 +1,30 @@
 # Snapchat Ads adapter
 
-**Status:** Tier 2 — read-only insights against real API shapes; guarded writes are TODO.
+**Status:** Beta — full Tier-1-quality client (OAuth, pagination, backoff/retry, daily insights, guarded writes).
+
+**API version (pinned):** `v1`
 
 ## Official docs
 https://marketingapi.snapchat.com/docs/
 
-## Env vars
-See root `.env.example` for `SNAPCHAT_ADS_*` keys.
+## Setup / credentials
+1. Create a developer app / partner account per official docs.
+2. Obtain credentials: `SNAPCHAT_ACCESS_TOKEN`.
+3. Typical approval lead time: **Marketing API access: days**.
+4. Run `roasforge connect snapchat_ads` then `roasforge doctor`.
 
-## Normalization
-`normalizeSnapchatAdsInsight` maps vendor rows → RoasForge `InsightRow`.
+Env keys are listed in root `.env.example`.
 
-## Good first issues
-- [ ] Wire OAuth / token refresh
-- [ ] Implement `listAccounts` + `fetchCampaigns`
-- [ ] Implement `fetchInsights` daily pull
-- [ ] Add fixture JSON under `fixtures/` and a vitest case
-- [ ] Propose guarded `set_budget` / `pause_campaign` (still dry-run by default)
+## Capabilities
+- OAuth/token auth
+- Pagination + rate-limit backoff
+- Daily insights
+- Typed error mapping
+- Guarded writes: pause/enable/budget/bid (never auto-apply)
+
+## Verification
+- **Docs + fixtures:** yes (`packages/adapters/src/fixtures/snapchat-ads/`)
+- **Live account:** not verified in CI — owner must supply tokens after platform approval
 
 ## Search keywords
 Snapchat Ads, PPC, ROAS, POAS, ad automation, RoasForge

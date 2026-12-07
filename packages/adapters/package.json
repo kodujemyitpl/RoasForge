@@ -1,6 +1,6 @@
 {
   "name": "@roasforge/adapters",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ad platform adapters for RoasForge: Google Ads, Meta Ads, TikTok Ads, Microsoft Ads, LinkedIn, Amazon, and 30+ channels",
   "license": "MIT",
   "type": "module",

@@ -1,22 +1,30 @@
 # YouTube Ads (via Google Ads) adapter
 
-**Status:** Tier 2 — read-only insights against real API shapes; guarded writes are TODO.
+**Status:** Beta — full Tier-1-quality client (OAuth, pagination, backoff/retry, daily insights, guarded writes).
+
+**API version (pinned):** `v18`
 
 ## Official docs
 https://developers.google.com/google-ads/api/docs/start
 
-## Env vars
-See root `.env.example` for `YOUTUBE_ADS_*` keys.
+## Setup / credentials
+1. Create a developer app / partner account per official docs.
+2. Obtain credentials: `GOOGLE_ADS_DEVELOPER_TOKEN + ACCESS_TOKEN`.
+3. Typical approval lead time: **Same as Google Ads developer token**.
+4. Run `roasforge connect youtube_ads` then `roasforge doctor`.
 
-## Normalization
-`normalizeYoutubeAdsInsight` maps vendor rows → RoasForge `InsightRow`.
+Env keys are listed in root `.env.example`.
 
-## Good first issues
-- [ ] Wire OAuth / token refresh
-- [ ] Implement `listAccounts` + `fetchCampaigns`
-- [ ] Implement `fetchInsights` daily pull
-- [ ] Add fixture JSON under `fixtures/` and a vitest case
-- [ ] Propose guarded `set_budget` / `pause_campaign` (still dry-run by default)
+## Capabilities
+- OAuth/token auth
+- Pagination + rate-limit backoff
+- Daily insights
+- Typed error mapping
+- Guarded writes: pause/enable/budget/bid (never auto-apply)
+
+## Verification
+- **Docs + fixtures:** yes (`packages/adapters/src/fixtures/youtube-ads/`)
+- **Live account:** not verified in CI — owner must supply tokens after platform approval
 
 ## Search keywords
 YouTube Ads (via Google Ads), PPC, ROAS, POAS, ad automation, RoasForge

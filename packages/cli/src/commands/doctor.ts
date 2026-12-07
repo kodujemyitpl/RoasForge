@@ -75,7 +75,11 @@ export async function runDoctor(opts: {
       envKeysPresent(required, env).length > 0 ||
       vaultPlatforms.has(meta.id);
 
-    if (meta.capabilities.includes("csv_import") && meta.tier === "3" && !configured) {
+    if (
+      (meta.maturity === "import_only" ||
+        meta.capabilities.includes("import_only")) &&
+      !configured
+    ) {
       const line = {
         kind: "platform" as const,
         id: meta.id,

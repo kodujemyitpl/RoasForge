@@ -1,22 +1,30 @@
 # LinkedIn Ads adapter
 
-**Status:** Tier 2 — read-only insights against real API shapes; guarded writes are TODO.
+**Status:** Beta — full Tier-1-quality client (OAuth, pagination, backoff/retry, daily insights, guarded writes).
+
+**API version (pinned):** `202411`
 
 ## Official docs
 https://learn.microsoft.com/en-us/linkedin/marketing/
 
-## Env vars
-See root `.env.example` for `LINKEDIN_ADS_*` keys.
+## Setup / credentials
+1. Create a developer app / partner account per official docs.
+2. Obtain credentials: `LINKEDIN_ACCESS_TOKEN`.
+3. Typical approval lead time: **r_ads/rw_ads App Review: 1–2 weeks**.
+4. Run `roasforge connect linkedin_ads` then `roasforge doctor`.
 
-## Normalization
-`normalizeLinkedinAdsInsight` maps vendor rows → RoasForge `InsightRow`.
+Env keys are listed in root `.env.example`.
 
-## Good first issues
-- [ ] Wire OAuth / token refresh
-- [ ] Implement `listAccounts` + `fetchCampaigns`
-- [ ] Implement `fetchInsights` daily pull
-- [ ] Add fixture JSON under `fixtures/` and a vitest case
-- [ ] Propose guarded `set_budget` / `pause_campaign` (still dry-run by default)
+## Capabilities
+- OAuth/token auth
+- Pagination + rate-limit backoff
+- Daily insights
+- Typed error mapping
+- Guarded writes: pause/enable/budget/bid (never auto-apply)
+
+## Verification
+- **Docs + fixtures:** yes (`packages/adapters/src/fixtures/linkedin-ads/`)
+- **Live account:** not verified in CI — owner must supply tokens after platform approval
 
 ## Search keywords
 LinkedIn Ads, PPC, ROAS, POAS, ad automation, RoasForge

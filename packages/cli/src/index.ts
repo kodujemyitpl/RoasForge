@@ -211,16 +211,18 @@ export async function runCli(argv: string[]) {
     .command("platforms")
     .description("List supported ad platforms")
     .action(() => {
-      console.log("Platform | Tier | Capabilities");
-      console.log("---|---|---");
+      console.log("Platform | Maturity | API | Capabilities");
+      console.log("---|---|---|---");
       for (const a of listAdapters()) {
         console.log(
-          `${a.displayName} | ${a.tier} | ${a.capabilities.join(", ")}`,
+          `${a.displayName} | ${a.maturity} | ${a.apiVersion ?? "n/a"} | ${a.capabilities.join(", ")}`,
         );
       }
       console.log("\nStores:");
       for (const s of STORE_META) {
-        console.log(`  ${s.displayName} (${s.tier})`);
+        console.log(
+          `  ${s.displayName} (${s.maturity}; liveVerified=${s.liveAccountVerified})`,
+        );
       }
     });
 

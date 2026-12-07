@@ -1,43 +1,24 @@
-# WP Ads / Wirtualna Polska optimization with RoasForge
+# Wirtualna Polska / WP Ads with RoasForge
 
-Wirtualna Polska / WP Ads stub for Polish publishers.
+Optimize **Wirtualna Polska / WP Ads** for **store profit (POAS/MER/break-even)** — not vanity platform ROAS — with RoasForge.
 
-## Why RoasForge (not another WP Ads / Wirtualna Polska ROAS script)
+| Field | Value |
+| --- | --- |
+| Maturity | **Import-only** |
+| API version (pinned) | `n/a` |
+| Credentials | `CSV export from panel` |
+| Typical approval lead time | n/a — no public self-serve ads API |
+| Live account verified in CI | No (n/a) |
 
-Most WP Ads / Wirtualna Polska tools optimize for **platform ROAS**. RoasForge optimizes for **store profit**:
+## Setup
 
-| Metric | Meaning |
-|---|---|
-| **ROAS** | Revenue ÷ ad spend (what WP Ads / Wirtualna Polska reports) |
-| **POAS** | Contribution margin ÷ ad spend (after COGS, shipping, fees, refunds) |
-| **MER** | Total store revenue ÷ total ad spend (blended) |
-| **Break-even ROAS** | `1 / contribution_margin_rate` |
+1. Follow the official developer docs linked from `packages/adapters/src/*/README.md`.
+2. Run `roasforge connect` for guided env/vault setup.
+3. Validate with `roasforge doctor`.
+4. `roasforge audit` → `plan` → `apply` (dry-run). Use `--approve` only on sandbox accounts.
 
-## Quickstart
-
-```bash
-pnpm install
-pnpm demo
-# or
-docker compose up
-```
-
-Configure credentials in `.env` (see `.env.example`), then:
-
-```bash
-roasforge audit
-roasforge plan
-roasforge apply --approve   # dry-run by default
-```
-
-## MCP
-
-Use the RoasForge MCP server from Claude Desktop or Cursor to ask: *"Audit my WP Ads / Wirtualna Polska account for wasted spend and below break-even campaigns."*
-
-## Contributing
-
-See `packages/adapters/src/` and [CONTRIBUTING.md](../../CONTRIBUTING.md). Good first issues welcome for fixtures and write paths.
-
+## Import-only note\n\nThere is **no usable public/partner ads API** for automation. RoasForge supports **CSV / report-export import** only. Do not expect OAuth against this channel.\n
 ## Related
 
-- [Google Ads](./google-ads.md) · [Meta Ads](./meta-ads.md) · [TikTok Ads](./tiktok-ads.md) · [Microsoft Advertising](./microsoft-ads.md)
+- Root matrix: [README.md](../../README.md)
+- Adapter folder under `packages/adapters/src/`

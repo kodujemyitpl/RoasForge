@@ -15,7 +15,16 @@ export class MetaAdsAdapter extends BaseAdapter {
   readonly id = "meta_ads" as const;
   readonly displayName = "Meta Ads (Facebook Ads / Instagram Ads)";
   readonly tier = "1" as const;
-  readonly capabilities = ["read", "write"] as const;
+  readonly capabilities = ["read", "write", "oauth"] as const;
+  readonly maturity = "stable" as const;
+  readonly api = {
+    apiVersion: "v21.0",
+    docsUrl: "https://developers.facebook.com/docs/marketing-api/",
+    credentialsNeeded: ["META_ACCESS_TOKEN","META_APP_ID/SECRET for long-lived tokens","Ads Management permission"],
+    approvalLeadTime: "App review for ads_management: typically days–weeks",
+    verifiedAgainstDocsAndFixtures: true,
+    liveAccountVerified: false,
+  };
   readonly docsUrl = "https://developers.facebook.com/docs/marketing-api/";
 
   private client: MetaAdsClient | null = null;

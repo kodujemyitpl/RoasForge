@@ -13,18 +13,21 @@ export interface StoreMeta {
   id: StoreId;
   displayName: string;
   tier: "1" | "2" | "stub" | "csv";
+  /** Honest maturity for README / doctor — live soak is always owner-owned. */
+  maturity: "stable" | "beta" | "import_only";
+  liveAccountVerified: boolean;
 }
 
 export const STORE_META: StoreMeta[] = [
-  { id: "woocommerce", displayName: "WooCommerce", tier: "1" },
-  { id: "shopify", displayName: "Shopify", tier: "1" },
-  { id: "shoper", displayName: "Shoper", tier: "1" },
-  { id: "magento", displayName: "Magento", tier: "1" },
-  { id: "prestashop", displayName: "PrestaShop", tier: "1" },
-  { id: "bigcommerce", displayName: "BigCommerce", tier: "1" },
-  { id: "idosell", displayName: "IdoSell", tier: "1" },
-  { id: "allegro_orders", displayName: "Allegro Orders", tier: "1" },
-  { id: "csv", displayName: "CSV orders / COGS", tier: "csv" },
+  { id: "woocommerce", displayName: "WooCommerce", tier: "1", maturity: "stable", liveAccountVerified: false },
+  { id: "shopify", displayName: "Shopify", tier: "1", maturity: "stable", liveAccountVerified: false },
+  { id: "shoper", displayName: "Shoper", tier: "1", maturity: "stable", liveAccountVerified: false },
+  { id: "magento", displayName: "Magento 2", tier: "1", maturity: "beta", liveAccountVerified: false },
+  { id: "prestashop", displayName: "PrestaShop", tier: "1", maturity: "beta", liveAccountVerified: false },
+  { id: "bigcommerce", displayName: "BigCommerce", tier: "1", maturity: "beta", liveAccountVerified: false },
+  { id: "idosell", displayName: "IdoSell", tier: "1", maturity: "beta", liveAccountVerified: false },
+  { id: "allegro_orders", displayName: "Allegro Orders", tier: "1", maturity: "beta", liveAccountVerified: false },
+  { id: "csv", displayName: "CSV orders / COGS", tier: "csv", maturity: "stable", liveAccountVerified: true },
 ];
 
 export function createStore(

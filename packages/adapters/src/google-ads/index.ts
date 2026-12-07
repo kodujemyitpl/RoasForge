@@ -15,7 +15,16 @@ export class GoogleAdsAdapter extends BaseAdapter {
   readonly id = "google_ads" as const;
   readonly displayName = "Google Ads";
   readonly tier = "1" as const;
-  readonly capabilities = ["read", "write"] as const;
+  readonly capabilities = ["read", "write", "oauth"] as const;
+  readonly maturity = "stable" as const;
+  readonly api = {
+    apiVersion: "v18",
+    docsUrl: "https://developers.google.com/google-ads/api/docs/start",
+    credentialsNeeded: ["GOOGLE_ADS_DEVELOPER_TOKEN","GOOGLE_ADS_ACCESS_TOKEN or refresh token","OAuth client"],
+    approvalLeadTime: "Developer token: Basic access often same-day; Standard access review ~days–weeks",
+    verifiedAgainstDocsAndFixtures: true,
+    liveAccountVerified: false,
+  };
   readonly docsUrl = "https://developers.google.com/google-ads/api/docs/start";
 
   private client: GoogleAdsClient | null = null;

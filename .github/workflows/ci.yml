@@ -46,5 +46,8 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Coverage (core ≥80%)
+        run: pnpm test:coverage
+
       - name: Demo smoke
         run: pnpm demo

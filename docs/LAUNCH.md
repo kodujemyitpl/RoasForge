@@ -1,12 +1,10 @@
-# RoasForge launch checklist (v0.1.0)
+# RoasForge launch checklist (v0.2.0)
 
 ## Optimized GitHub repository description (≤350 chars)
 
 ```
-Open-source ad automation for Google Ads, Meta Ads, TikTok Ads, Bing/Microsoft Ads & 30+ channels — optimize for store profit (POAS/MER), not vanity ROAS. WooCommerce, Shopify, Shoper. MCP + CLI + guardrails. Never auto-applies.
+Open-source ad automation for Google Ads, Meta Ads, TikTok Ads, Bing/Microsoft Ads & 30+ channels — optimize for store profit (POAS/MER), not vanity ROAS. WooCommerce, Shopify, Shoper, Magento+. MCP + CLI + guardrails. Never auto-applies.
 ```
-
-(~240 chars — keywords first for GitHub default search on name/description/topics.)
 
 ## Exactly 20 recommended topics
 
@@ -33,67 +31,38 @@ Set these in **Settings → General → Topics**:
 19. `woocommerce`
 20. `typescript`
 
-## GitHub SEO notes (from research)
+## Release notes — v0.2.0
+
+**RoasForge v0.2.0** raises every former stub/Tier-2 path to production-shaped clients or honest Import-only status.
+
+### Highlights
+- Microsoft Advertising, LinkedIn, Pinterest, Snapchat, X Ads, Reddit, Amazon Ads (SP/SB/SD), Apple Search Ads, YouTube: OAuth/auth, pagination, backoff/retry, daily insights, guarded writes; API versions pinned in code + docs
+- Tier-3 public/partner APIs: real read clients (Taboola, Outbrain, Criteo, Yandex, Baidu, Naver, Spotify, Allegro, Mercado Libre, Etsy, eBay, TTD, AdRoll, Merchant Center, Quora, Shopee, Lazada, …)
+- Ceneo + WP Ads: **Import-only** (no public API) — CSV path works; we do not pretend
+- Magento 2, PrestaShop, BigCommerce, IdoSell, Allegro Orders: real connectors (refunds/returns, shipping, fees, multi-currency)
+- `roasforge doctor` + `roasforge connect <platform>`; encrypted token vault; idempotent apply
+- Contract + property + e2e tests; core coverage ≥80%; CodeQL + Dependabot
+
+### Safety
+Dry-run by default. Never auto-applies. Writes require `--approve`.
+
+### Tag
+`v0.2.0` on `main` / this PR branch.
+
+### CI
+Workflows are valid. If Actions shows 0 steps, clear the GitHub account **billing lock**, then re-run.
+
+## Live testing checklist (owner)
+
+For each platform you care about:
+
+1. Complete developer / partner approval (see lead times in root README / adapter READMEs).
+2. `roasforge connect <platform_id>`
+3. `roasforge doctor`
+4. `roasforge audit` → `plan` → `apply` (dry-run) → optional `--approve` on a sandbox account only.
+
+## GitHub SEO notes
 
 - Default GitHub search hits **name + description + topics** (README only with `in:readme`).
 - Put channel keywords in the description and topics, not just the README body.
 - Keep activity visible (releases, CI green, responsive issues).
-- Social preview image: `.github/social-preview.png` (1280×640).
-- Per-platform docs under `docs/platforms/*` help `in:readme` and Google.
-
-## Awesome-lists to PR
-
-- [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)
-- [awesome-adtech](https://github.com/AirGrid/awesome-adtech)
-- [awesome-agentic-advertising](https://github.com/jshorwitz/awesome-agentic-advertising)
-- [awesome-adops-automation](https://github.com/adops-tool/awesome-adops-automation)
-- [awesome-marketing](https://github.com/bestofmarketing/awesome-marketing)
-- [smithery / mcp.so registries](https://mcp.so) for the MCP server package
-
-## Launch channels
-
-- Hacker News: **Show HN: RoasForge – optimize Google/Meta/TikTok ads for store profit (POAS)**
-- Product Hunt
-- Reddit: r/PPC, r/FacebookAds, r/googleads, r/ecommerce, r/shopify, r/WooCommerce
-- dev.to / Hashnode: “Why ROAS lies — introducing POAS with RoasForge”
-- X/Twitter short demo clip
-- Polish communities: Shoper / e-commerce Facebook groups, LinkedIn (author: KODUJEMY IT)
-- MCP directories and Claude/Cursor community posts
-
-## Social preview
-
-Upload `.github/social-preview.png` under **Settings → Custom preview**.
-
-## v0.1.0 release notes draft
-
-**Title:** RoasForge v0.1.0 — profit-first ad automation (POAS)
-
-**Body:**
-
-```markdown
-First public release of RoasForge.
-
-### Highlights
-- Optimize Google Ads, Meta Ads, TikTok Ads (+ 30 channels) for **POAS / MER / break-even ROAS**
-- Store connectors: WooCommerce, Shopify, Shoper (+ CSV)
-- YAML guardrails, dry-run default, explicit approval, audit log, rollback
-- CLI + MCP server + local dashboard
-- `pnpm demo` / `docker compose up` with synthetic multi-channel data
-
-### Install
-pnpm install && pnpm demo
-
-### Notes
-Tier 1 = real API clients with guarded writes. Tier 2 = read shapes. Tier 3 = stubs + CSV — contributions welcome.
-```
-
-## Checklist before announcing
-
-- [ ] Description + 20 topics set on GitHub
-- [ ] Social preview uploaded
-- [ ] CI green on `main`
-- [ ] `v0.1.0` tag + GitHub Release published
-- [ ] Demo GIF/SVG in README renders
-- [ ] Awesome-list PRs opened
-- [ ] Show HN / PH / Reddit posts scheduled
-- [ ] No secrets in repo (scan `.env`)

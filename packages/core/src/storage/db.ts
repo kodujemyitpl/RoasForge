@@ -144,9 +144,10 @@ export class RoasForgeDb {
           date: r.date,
           platform: r.platform,
           accountId: r.accountId,
-          campaignId: r.campaignId ?? null,
-          adSetId: r.adSetId ?? null,
-          adId: r.adId ?? null,
+          // Empty strings (not NULL) so UNIQUE works under SQLite NULL-semantics.
+          campaignId: r.campaignId ?? "",
+          adSetId: r.adSetId ?? "",
+          adId: r.adId ?? "",
           impressions: r.impressions,
           clicks: r.clicks,
           spend: r.spend,

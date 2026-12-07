@@ -1,6 +1,6 @@
 # RoasForge
 
-**Open-source’owy autopilot reklam, który optymalizuje Google Ads, Meta Ads, TikTok Ads i 30+ kanałów pod zysk sklepu (POAS) — nie pod ROAS z panelu. Podłącz WooCommerce, Shopify lub Shoper; agent proponuje zmiany z bezpiecznikami YAML — Ty zatwierdzasz.**
+**Open-source’owy autopilot reklam, który optymalizuje Google Ads, Meta Ads, TikTok Ads i 30+ kanałów pod zysk sklepu (POAS) — nie pod ROAS z panelu. Podłącz WooCommerce, Shopify, Shoper, Magento i inne; agent proponuje zmiany z bezpiecznikami YAML — Ty zatwierdzasz.**
 
 [English](README.md) · [Polski](README.pl.md)
 
@@ -14,6 +14,8 @@ pnpm --filter @roasforge/dashboard dev
 ```
 
 ```bash
+pnpm exec roasforge connect google_ads
+pnpm exec roasforge doctor
 pnpm exec roasforge audit
 pnpm exec roasforge plan
 pnpm exec roasforge apply --approve   # domyślnie dry-run
@@ -25,17 +27,23 @@ ROAS z Google Ads / Facebook Ads / TikTok Ads ignoruje COGS, wysyłkę, prowizje
 
 RoasForge liczy **POAS**, **MER**, **marżę wkładu** i **break-even ROAS** per kampania, z reconciliacją atrybucji sklep vs panel.
 
-## Platformy
+## Statusy (v0.2)
 
-Google Ads, Meta Ads (Facebook + Instagram), TikTok Ads (Tier 1: odczyt + strzeżony zapis), Microsoft Advertising / Bing Ads, LinkedIn Ads, Pinterest, Snapchat, X/Twitter Ads, Reddit Ads, Amazon Ads, Apple Search Ads, YouTube, Taboola, Outbrain, Criteo, Allegro Ads, Ceneo, WP Ads i inne (Tier 2/3 + CSV). Pełna tabela: [README.md](README.md).
+| Status | Znaczenie |
+| --- | --- |
+| **Stable** | Klient produkcyjny; zweryfikowany względem docs + fixtures |
+| **Beta** | Pełny klient (auth, paginacja, backoff, insights; zapis tam gdzie w tabeli) — bez soak testu na żywym koncie w CI |
+| **Import-only** | Brak publicznego API — tylko CSV / eksport raportów |
+
+Pełna tabela platform i sklepów: [README.md](README.md).
 
 ## Sklepy
 
-WooCommerce, Shopify, Shoper (Tier 1) + CSV; stuby: Magento, PrestaShop, BigCommerce, IdoSell, Allegro.
+WooCommerce / Shopify / Shoper (Stable) oraz Magento 2, PrestaShop, BigCommerce, IdoSell, Allegro Orders (Beta) — zamówienia, zwroty, wysyłka, opłaty, multi-currency + CSV.
 
 ## Bezpieczeństwo
 
-Dry-run domyślnie, `guardrails.yaml`, wymagane `--approve`, log audytu, rollback. **Nigdy auto-apply.**
+Dry-run domyślnie, `guardrails.yaml`, wymagane `--approve`, idempotentny apply, szyfrowany vault tokenów, log audytu, rollback. **Nigdy auto-apply.**
 
 ## Autor
 
