@@ -1,0 +1,14 @@
+services:
+  roasforge:
+    build: .
+    ports:
+      - "4173:4173"
+    volumes:
+      - roasforge-data:/app/data
+    environment:
+      ROASFORGE_DB_PATH: /app/data/roasforge.sqlite
+      ROASFORGE_DRY_RUN: "true"
+    restart: unless-stopped
+
+volumes:
+  roasforge-data:
