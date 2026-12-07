@@ -1,0 +1,1 @@
+Produce a weekly profit report: blended MER, POAS by channel (Google Ads, Meta/Facebook/Instagram Ads, TikTok Ads, Microsoft Ads, …), top wasted-spend campaigns, and suggested plan items. Never auto-apply.
