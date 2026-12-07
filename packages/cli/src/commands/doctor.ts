@@ -61,9 +61,8 @@ export async function runDoctor(opts: {
 
   for (const meta of adapters) {
     const envKeys =
-      meta.credentialsNeeded?.length
-        ? meta.credentialsNeeded
-        : (PLATFORM_ENV_KEYS[meta.id] ?? []);
+      (meta.credentialsNeeded?.length ? meta.credentialsNeeded : null) ??
+      (PLATFORM_ENV_KEYS[meta.id] ?? []);
     const required =
       PLATFORM_REQUIRED_SIGNALS[meta.id] ??
       (envKeys.length > 0 ? [envKeys[0]!] : []);

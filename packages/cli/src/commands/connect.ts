@@ -1,5 +1,6 @@
 import * as readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
+import type { AdapterMeta } from "@roasforge/core";
 import { saveTokens } from "@roasforge/core";
 import { createAdapter } from "@roasforge/adapters";
 import { resolveAdapterMeta } from "../resolve-platform.js";
@@ -8,11 +9,12 @@ import {
   PLATFORM_REQUIRED_SIGNALS,
 } from "../platform-credentials.js";
 
-function metaCredentials(meta: ReturnType<typeof resolveAdapterMeta>): string[] {
-  const fromApi = meta?.api?.credentialsNeeded;
-  if (fromApi?.length) return fromApi;
-  if (meta?.credentialsNeeded?.length) return meta.credentialsNeeded;
-  return PLATFORM_ENV_KEYS[meta?.id ?? ""] ?? [];
+function metaCredentials(meta: AdapterMeta): string[] {
+  if (meta.credentialsNeeded?.length) return meta.credentialsNeeded;
+  const apiCreds = (meta as { api?: { credentialsNeeded?: string[] } }).api
+    ?.credentialsNeeded;
+  if (apiCreds?.length) return apiCreds;
+  return PLATFORM_ENV_KEYS[meta.id] ?? [];
 }
 
 export async function runConnect(
@@ -27,10 +29,17 @@ export async function runConnect(
 
   const adapter = createAdapter(meta.id);
   console.log(`\nConnect: ${meta.displayName} (${meta.id})`);
-  console.log(`Tier: ${meta.tier}${meta.maturity ? ` | maturity: ${meta.maturity}` : ""}`);
+  const maturity =
+    meta.maturity ??
+    ("maturity" in adapter
+      ? (adapter as { maturity?: string }).maturity
+      : undefined);
+  console.log(`Tier: ${meta.tier}${maturity ? ` | maturity: ${maturity}` : ""}`);
 
   const docs =
-    meta.docsUrl ?? meta.api?.docsUrl ?? adapter.docsUrl;
+    meta.docsUrl ??
+    (adapter as { api?: { docsUrl?: string } }).api?.docsUrl ??
+    adapter.docsUrl;
   if (docs) console.log(`Docs: ${docs}`);
 
   const creds = metaCredentials(meta);
@@ -51,12 +60,13 @@ export async function runConnect(
     console.log(`  ${required.join(" and/or vault access token")}`);
   }
 
-  if (meta.api?.approvalLeadTime) {
-    console.log(`\nAPI access lead time: ${meta.api.approvalLeadTime}`);
-  }
-  if (meta.api?.notes) {
-    console.log(`Note: ${meta.api.notes}`);
-  }
+  const leadTime = meta.approvalLeadTime;
+  if (leadTime) console.log(`\nAPI access lead time: ${leadTime}`);
+
+  const notes =
+    meta.notes ??
+    (adapter as { api?: { notes?: string } }).api?.notes;
+  if (notes) console.log(`Note: ${notes}`);
 
   console.log(
     "\nOAuth: create a developer app on the platform, complete OAuth, then paste the long-lived access token below or set the env vars above.",
