@@ -1,0 +1,13 @@
+{
+  "campaign": { "id": "111", "name": "Brand" },
+  "metrics": {
+    "impressions": "1000",
+    "clicks": "50",
+    "costMicros": "25000000",
+    "conversions": "3",
+    "conversionsValue": "180",
+    "ctr": "0.05",
+    "averageCpc": "500000"
+  },
+  "segments": { "date": "2026-12-01" }
+}

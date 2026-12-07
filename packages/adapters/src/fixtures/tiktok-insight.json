@@ -1,0 +1,16 @@
+{
+  "dimensions": {
+    "campaign_id": "333",
+    "stat_time_day": "2026-12-01"
+  },
+  "metrics": {
+    "spend": "55.2",
+    "impressions": "8000",
+    "clicks": "120",
+    "ctr": "1.5",
+    "cpc": "0.46",
+    "conversion": "5",
+    "total_complete_payment_rate": "310",
+    "currency": "USD"
+  }
+}

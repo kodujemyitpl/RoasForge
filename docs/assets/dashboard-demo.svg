@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="RoasForge dashboard demo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1410"/>
+      <stop offset="55%" stop-color="#171e18"/>
+      <stop offset="100%" stop-color="#101820"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b8f24a"/>
+      <stop offset="100%" stop-color="#5cdb95"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="180" cy="80" r="160" fill="#243528" opacity="0.55"/>
+  <circle cx="1180" cy="40" r="180" fill="#1a2a40" opacity="0.45"/>
+  <rect x="48" y="40" width="1184" height="640" rx="24" fill="#141a15" stroke="#2c3a2f"/>
+  <rect x="72" y="64" width="42" height="42" rx="12" fill="url(#accent)"/>
+  <text x="130" y="92" fill="#e8f0e9" font-family="Georgia, serif" font-size="34">RoasForge</text>
+  <text x="130" y="118" fill="#8fa094" font-family="Arial, sans-serif" font-size="14">Profit-first ad automation · POAS over ROAS</text>
+  <rect x="980" y="72" width="100" height="28" rx="14" fill="rgba(184,242,74,0.12)" stroke="#b8f24a"/>
+  <text x="1000" y="91" fill="#b8f24a" font-family="Arial, sans-serif" font-size="12" font-weight="700">DEMO MODE</text>
+
+  <!-- metrics -->
+  <g font-family="Arial, sans-serif">
+    <rect x="72" y="150" width="210" height="110" rx="16" fill="#1f2921" stroke="#b8f24a"/>
+    <text x="92" y="178" fill="#8fa094" font-size="12">POAS</text>
+    <text x="92" y="220" fill="#e8f0e9" font-family="Georgia, serif" font-size="40">1.84</text>
+    <text x="92" y="246" fill="#8fa094" font-size="12">Contribution margin ÷ spend</text>
+
+    <rect x="298" y="150" width="210" height="110" rx="16" fill="#1f2921" stroke="#2c3a2f"/>
+    <text x="318" y="178" fill="#8fa094" font-size="12">MER</text>
+    <text x="318" y="220" fill="#e8f0e9" font-family="Georgia, serif" font-size="40">3.12</text>
+
+    <rect x="524" y="150" width="210" height="110" rx="16" fill="#1f2921" stroke="#2c3a2f"/>
+    <text x="544" y="178" fill="#8fa094" font-size="12">PLATFORM ROAS</text>
+    <text x="544" y="220" fill="#e8f0e9" font-family="Georgia, serif" font-size="40">3.45</text>
+
+    <rect x="750" y="150" width="210" height="110" rx="16" fill="#1f2921" stroke="#2c3a2f"/>
+    <text x="770" y="178" fill="#8fa094" font-size="12">BREAK-EVEN</text>
+    <text x="770" y="220" fill="#e8f0e9" font-family="Georgia, serif" font-size="40">2.70</text>
+
+    <rect x="976" y="150" width="210" height="110" rx="16" fill="#1f2921" stroke="#2c3a2f"/>
+    <text x="996" y="178" fill="#8fa094" font-size="12">PROFIT AFTER ADS</text>
+    <text x="996" y="220" fill="#e8f0e9" font-family="Georgia, serif" font-size="34">$4.2k</text>
+  </g>
+
+  <!-- channels + findings -->
+  <rect x="72" y="290" width="560" height="350" rx="18" fill="#171e18" stroke="#2c3a2f"/>
+  <text x="96" y="328" fill="#e8f0e9" font-family="Georgia, serif" font-size="26">Channels</text>
+  <text x="96" y="356" fill="#8fa094" font-family="Arial, sans-serif" font-size="14">Google Ads · Meta Ads · TikTok Ads · Microsoft Ads</text>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#e8f0e9">
+    <text x="96" y="400">Google Ads</text><text x="420" y="400" fill="#b8f24a">POAS 2.41</text>
+    <text x="96" y="440">Meta Ads (FB + IG)</text><text x="420" y="440" fill="#b8f24a">POAS 1.62</text>
+    <text x="96" y="480">TikTok Ads</text><text x="420" y="480" fill="#b8f24a">POAS 1.95</text>
+    <text x="96" y="520">Microsoft Advertising</text><text x="420" y="520" fill="#b8f24a">POAS 2.10</text>
+  </g>
+  <text x="96" y="580" fill="#8fa094" font-family="Arial, sans-serif" font-size="13">Wasted spend detected on TikTok Broad — Test</text>
+  <text x="96" y="605" fill="#ff6b5a" font-family="Arial, sans-serif" font-size="13">Below break-even: Meta Awareness — Old Creative</text>
+
+  <rect x="656" y="290" width="530" height="350" rx="18" fill="#171e18" stroke="#2c3a2f"/>
+  <text x="680" y="328" fill="#e8f0e9" font-family="Georgia, serif" font-size="26">Why ROAS lies</text>
+  <foreignObject x="680" y="350" width="480" height="200">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#c5d2c7;font-family:Arial,sans-serif;font-size:16px;line-height:1.5">
+      Platform ROAS ignores COGS, shipping, fees, and refunds. RoasForge connects your store and scores every campaign on POAS with YAML guardrails — dry-run by default, never auto-apply.
+    </div>
+  </foreignObject>
+  <rect x="680" y="540" width="460" height="48" rx="12" fill="#0a0e0b" stroke="#2c3a2f"/>
+  <text x="700" y="570" fill="#b8f24a" font-family="Menlo, monospace" font-size="16">roasforge audit &amp;&amp; roasforge plan</text>
+</svg>

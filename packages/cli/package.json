@@ -1,0 +1,24 @@
+{
+  "name": "@roasforge/cli",
+  "version": "0.2.0",
+  "description": "RoasForge CLI — audit, plan, apply ad changes optimized for store profit (POAS)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "roasforge": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/bin.js"
+  },
+  "dependencies": {
+    "@roasforge/adapters": "workspace:*",
+    "@roasforge/core": "workspace:*",
+    "@roasforge/stores": "workspace:*",
+    "commander": "^12.1.0"
+  }
+}

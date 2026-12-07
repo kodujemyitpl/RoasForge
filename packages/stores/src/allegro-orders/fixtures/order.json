@@ -1,0 +1,58 @@
+{
+  "id": "8b3d2f41-91ea-4c0a-b2d1-9e4f7a1c2d3e",
+  "status": "READY_FOR_PROCESSING",
+  "updatedAt": "2026-07-01T12:05:44.123Z",
+  "summary": {
+    "totalToPay": {
+      "amount": "249.99",
+      "currency": "PLN"
+    }
+  },
+  "delivery": {
+    "cost": {
+      "amount": "14.99",
+      "currency": "PLN"
+    },
+    "method": {
+      "name": "Allegro Paczkomaty"
+    }
+  },
+  "payment": {
+    "type": "ONLINE",
+    "paidAmount": {
+      "amount": "249.99",
+      "currency": "PLN",
+      "fees": {
+        "amount": "2.49",
+        "currency": "PLN"
+      }
+    }
+  },
+  "marketplace": {
+    "id": "allegro-pl",
+    "fee": {
+      "amount": "18.75",
+      "currency": "PLN"
+    }
+  },
+  "refunds": [],
+  "campaignId": "allegro-promo-summer",
+  "lineItems": [
+    {
+      "id": "li-1",
+      "boughtAt": "2026-07-01T11:58:10.000Z",
+      "quantity": 1,
+      "price": {
+        "amount": "235.00",
+        "currency": "PLN"
+      },
+      "offer": {
+        "id": "17654321098",
+        "name": "Wireless Earbuds Pro",
+        "external": {
+          "id": "SKU-ALG-EARBUDS"
+        }
+      }
+    }
+  ]
+}
